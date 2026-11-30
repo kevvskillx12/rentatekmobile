@@ -2,8 +2,9 @@ import { get } from 'svelte/store';
 import { sesion } from './sesion.js';
 
 // En desarrollo Vite redirige /api al backend (ver vite.config.js).
-// En producción define VITE_API_URL con la URL del backend.
-export const BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '') + '/api';
+// En producción usa VITE_API_URL si está definida; si no, el backend publicado en Render.
+const URL_API = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? 'https://rentatek-jesus-api.onrender.com' : '');
+export const BASE = URL_API.replace(/\/$/, '') + '/api';
 
 // body puede ser un objeto (se manda como JSON) o un archivo/Blob (se manda crudo, p. ej. una foto).
 export async function api(ruta, { method = 'GET', body } = {}) {

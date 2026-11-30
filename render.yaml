@@ -18,3 +18,18 @@ services:
         value: "22"
       - key: APP_URL
         sync: false # opcional: URL pública del frontend, para los enlaces de los correos
+
+  # Web (frontend) como sitio estático: gratis y nunca se duerme
+  - type: web
+    name: rentatek-jesus-web
+    runtime: static
+    rootDir: jesus/web/frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache # para que la web instalada (PWA) reciba las versiones nuevas
+    envVars:
+      - key: VITE_API_URL
+        value: https://rentatek-jesus-api.onrender.com

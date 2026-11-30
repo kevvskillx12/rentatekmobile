@@ -18,6 +18,10 @@ services:
         value: "22"
       - key: APP_URL
         sync: false # opcional: URL pública del frontend, para los enlaces de los correos
+      - key: CORREO_SCRIPT_URL
+        sync: false # URL del Google Apps Script que envía los correos (Render gratis bloquea SMTP)
+      - key: CORREO_SCRIPT_CLAVE
+        sync: false # clave secreta, la misma que está en el script
 
   # Web (frontend) como sitio estático: gratis y nunca se duerme
   - type: web
